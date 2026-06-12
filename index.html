@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Embuscade de la Goële | Pub & Cocktails à Saint-Mard</title>
+    <style>
+        :root {
+            --primary-color: #d4af37; /* Or */
+            --bg-dark: #222634; /* Bleu nuit inspiré du logo */
+            --bg-lighter: #2f3446; /* Bleu nuit pour les cartes */
+            --text-light: #f5f5f5;
+            --text-muted: #b0b5c5; /* Gris bleuté */
+            --accent: #b91c1c; 
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(34, 38, 52, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #42485e;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            background: rgba(255, 255, 255, 0.95); /* Fond blanc pour faire ressortir le tracé noir */
+            padding: 5px 20px;
+            border-radius: 12px; /* Effet badge arrondi */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Légère ombre pour détacher le logo */
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            height: 80px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(34, 38, 52, 0.75), rgba(34, 38, 52, 0.85)), url('https://scontent-cdg4-3.cdninstagram.com/v/t39.30808-6/520916658_122137906754742427_5583751677204473811_n.jpg?stp=cp6_dst-jpg_e35_tt6&_nc_cat=111&ig_cache_key=MzY4ODIyOTczNjU1NzA4OTI1MA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=GJ2D4oQkPAYQ7kNvwE8u1NQ&_nc_oc=AdrYgfPxB3JZi0HVR0njCOvIee0zzore57raR51McorvdA7_J0b1XurR14zXHK5Z_MQc1dDd5l9Qs3R9sB4-RlOk&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-cdg4-3.cdninstagram.com&_nc_gid=DNeqC8IScxiU7dRVuCnU9A&_nc_ss=7a22e&oh=00_Af8siUfkGwIoTn1Mhr0BQC1h9nO4L3GEipLUkth501VpfQ&oe=6A31AA71') center/cover no-repeat;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: var(--bg-dark);
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #b5952f;
+            transform: translateY(-2px);
+        }
+
+        /* Section Global Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 15px auto 0;
+        }
+
+        /* About / Activities Section */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .activity-card {
+            background: var(--bg-lighter);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #42485e;
+            transition: transform 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .activity-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .happy-hour-banner {
+            background: var(--primary-color);
+            color: var(--bg-dark);
+            text-align: center;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 4rem 0 0 0; /* Marge en haut uniquement, 0 en bas */
+            font-weight: bold;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        #le-pub {
+            padding-bottom: 2rem;
+        }
+        
+        #evenements {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+        
+        #menu {
+            padding-top: 2rem;
+        }
+
+        /* Menu Section */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 4rem;
+        }
+
+        .menu-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #fff;
+            border-bottom: 1px solid #42485e;
+            padding-bottom: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-item-info h4 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            margin-bottom: 0.2rem;
+        }
+
+        .menu-item-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            max-width: 250px;
+        }
+
+        .menu-price {
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .menu-price::before {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            right: 100%;
+            width: 50px;
+            margin-right: 15px;
+            border-bottom: 1px dotted #6c738a;
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: var(--bg-lighter);
+            padding: 4rem 5%;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--bg-dark);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #42485e;
+        }
+
+        .stars {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .review-author {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Footer & Contact */
+        footer {
+            background: #181b26;
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid #2f3446;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .footer-col p {
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--bg-lighter);
+            border-radius: 4px;
+            border: 1px solid #42485e;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: var(--bg-dark);
+            border-color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6c738a;
+            padding-top: 2rem;
+            border-top: 1px solid #2f3446;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-price::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="#accueil"><img src="logo.png" alt="Logo L'Embuscade de la Goële"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#le-pub">Le Pub</a></li>
+                <li><a href="#menu">La Carte</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <h1>L'Embuscade de la Goële</h1>
+        <p>Le Pub incontournable de Saint-Mard. Cocktails, ambiance festive, sports et musique en direct.</p>
+        <a href="#menu" class="btn">Découvrir notre carte</a>
+    </section>
+
+    <!-- Le Pub Section -->
+    <section id="le-pub">
+        <h2 class="section-title">L'Expérience Embuscade</h2>
+        <p style="text-align: center; color: var(--text-muted); max-width: 800px; margin: 0 auto;">
+            Fondé par Pierre et Thomas, L'Embuscade est l'endroit idéal pour partager un moment convivial. Acceuillis chaleureusement, venez profiter de nos installations uniques en Seine-et-Marne.
+        </p>
+
+        <div class="activities-grid">
+            <div class="activity-card">
+                <div class="activity-icon">🎯</div>
+                <h3>Jeux & Loisirs</h3>
+                <p class="text-muted" style="margin-top: 10px;">Pétanque, fléchettes, baby-foot et billards pour des défis entre amis.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎸</div>
+                <h3>Concerts Live</h3>
+                <p class="text-muted" style="margin-top: 10px;">Des soirées à thèmes régulières et une scène ouverte pour une ambiance inoubliable.</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">📺</div>
+                <h3>Écrans Géants</h3>
+                <p class="text-muted" style="margin-top: 10px;">Vivez intensément les plus grands événements sportifs avec nous.</p>
+            </div>
+        </div>
+
+        <div class="happy-hour-banner">
+            🍻 HAPPY HOUR • Tous les jours d'ouverture de 17h00 à 19h00 🍻
+        </div>
+    </section>
+
+    <!-- Section Événements Dynamiques (Strapi) -->
+    <section id="evenements">
+        <h2 class="section-title">Prochains Événements</h2>
+        <div id="events-container" class="activities-grid">
+            <!-- C'est ici que le JavaScript va injecter les événements de Strapi -->
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title">Notre Carte</h2>
+        
+        <div class="menu-container">
+            <!-- Cocktails -->
+            <div class="menu-category">
+                <h3>Cocktails Signatures & Classiques</h3>
+                
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Le Bloody Mary</h4>
+                        <p>Vodka, tabasco, citron jaune, jus de tomate</p>
+                    </div>
+                    <div class="menu-price">6,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Le Ti' Punch</h4>
+                        <p>Rhum, sucre de canne, citron vert</p>
+                    </div>
+                    <div class="menu-price">7,00 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Le Basilic Smash</h4>
+                        <p>Basilic, gin, sucre de canne, citron</p>
+                    </div>
+                    <div class="menu-price">8,00 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Le Mojito Classique</h4>
+                        <p>Rhum, sucre de canne, citron vert, menthe, perrier</p>
+                    </div>
+                    <div class="menu-price">8,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>L'Aperol Spritz</h4>
+                        <p>Prosseco, Apérol, Perrier</p>
+                    </div>
+                    <div class="menu-price">8,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Le Pornstar Martini</h4>
+                        <p>Vodka, cointreau, sirop de vanille, purée de passion, prosecco</p>
+                    </div>
+                    <div class="menu-price">8,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Le Londonien</h4>
+                        <p>Gin Hendrick's, cointreau, amaretto, purée de myrtille, citron vert, Ginger beer</p>
+                    </div>
+                    <div class="menu-price">9,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Le Long Island</h4>
+                        <p>Cointreau, rhum, gin, vodka, tequila, sucre de canne, citron vert, coca</p>
+                    </div>
+                    <div class="menu-price">14,00 €</div>
+                </div>
+            </div>
+
+            <!-- Softs & Hot Drinks -->
+            <div class="menu-category">
+                <h3>Softs & Boissons Chaudes</h3>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Cocktail Sans Alcool</h4>
+                        <p>Purée de fruit au choix (Passion, pêche, framboise...), pétillant ou non</p>
+                    </div>
+                    <div class="menu-price">5,50 €</div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Sodas Classiques</h4>
+                        <p>Coca Cola, Zéro, Cherry, Ice Tea Pêche, Perrier</p>
+                    </div>
+                    <div class="menu-price">3,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Jus de Fruits</h4>
+                        <p>Ananas, pomme, orange</p>
+                    </div>
+                    <div class="menu-price">3,70 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Diabolo</h4>
+                        <p>Menthe, violette, fraise, citron...</p>
+                    </div>
+                    <div class="menu-price">2,40 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Expresso</h4>
+                    </div>
+                    <div class="menu-price">1,60 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Cappuccino / Chocolat Chaud</h4>
+                    </div>
+                    <div class="menu-price">3,50 €</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h4>Thé / Infusion</h4>
+                    </div>
+                    <div class="menu-price">2,50 €</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <div id="avis" class="reviews">
+        <h2 class="section-title">Ce qu'ils en pensent</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Super ambiance et accueil chaleureux ! J’ai passé une excellente soirée dans ce pub festif. Le personnel est souriant."</p>
+                <p class="review-author">- Sab Bess</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Superbe endroit ! Le personnel est très sympa, toujours souriant, le service est rapide. Beaucoup de soirées à thèmes avec de la bonne musique."</p>
+                <p class="review-author">- Caroline Bataille</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Un lieu incontournable pour passer une excellente soirée ! Une équipe au top et des patrons toujours aux petits soins. On se sent comme à la maison."</p>
+                <p class="review-author">- Delphine DEL</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer & Contact -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Nous Trouver</h4>
+                <p><strong>L'Embuscade de la Goële</strong></p>
+                <p>3 Av. de la Font du Berger</p>
+                <p>77230 Saint-Mard</p>
+                <p style="margin-top: 1rem;">📞 01 60 54 00 63</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Horaires d'ouverture</h4>
+                <p>Lundi : Fermé</p>
+                <p>Mardi : Ouvre à 17:00</p>
+                <p>Mercredi : Ouvre à 17:00</p>
+                <p>Jeudi : Ouvre à 17:00</p>
+                <p>Vendredi : Ouvre à 17:00</p>
+                <p>Samedi : Ouvre à 17:00</p>
+                <p>Dimanche : Fermé</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Réseaux Sociaux</h4>
+                <p>Suivez notre programmation et nos événements live sur Instagram.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/lembuscadedelagoele/" target="_blank">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 L'Embuscade de la Goële - T.P.H. Tous droits réservés. L'abus d'alcool est dangereux pour la santé, à consommer avec modération.
+        </div>
+    </footer>
+
+</body>
+</html>
+
+<script>
+        // --- CONFIGURATION SANITY ---
+        const PROJECT_ID = 'irvtd6tn'; 
+        const DATASET = 'event';
+        
+        // La requête GROQ pour récupérer les événements triés par date chronologique
+        // On demande le titre, la date, la description et l'URL de l'image directement !
+        const QUERY = encodeURIComponent(`*[_type == "event"] | order(date asc) {
+            title,
+            date,
+            description,
+            "imageUrl": cover.asset->url
+        }`);
+
+        // L'URL magique qui interroge les serveurs Cloud de Sanity
+        const SANITY_URL = `https://${PROJECT_ID}.api.sanity.io/v2022-03-07/data/query/${DATASET}?query=${QUERY}`;
+
+        async function fetchEvents() {
+            const container = document.getElementById('events-container');
+            
+            try {
+                // Sécurité pour éviter un crash si tu n'as pas encore mis ton ID
+                if (PROJECT_ID === 'ton_project_id_ici') {
+                    container.innerHTML = '<p style="text-align:center; color:var(--text-muted); grid-column: 1 / -1;">Connexion à la base de données en cours de configuration...</p>';
+                    return;
+                }
+
+                const response = await fetch(SANITY_URL);
+                
+                if (!response.ok) {
+                    throw new Error(`Sanity a refusé l'accès (Erreur ${response.status}). As-tu bien autorisé l'accès public (CORS) ?`);
+                }
+
+                const data = await response.json();
+                const eventsList = data.result || []; // Sanity met les données dans un tableau nommé "result"
+
+                if (eventsList.length === 0) {
+                    container.innerHTML = '<p style="text-align:center; color:var(--text-muted); grid-column: 1 / -1;">Aucun événement prévu pour le moment. Restez connectés !</p>';
+                    return;
+                }
+
+                eventsList.forEach(event => {
+                    // Formatage de la date en français
+                    const dateObj = new Date(event.date);
+                    const dateFr = dateObj.toLocaleDateString('fr-FR', {
+                        weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'
+                    });
+
+                    // Création de la carte
+                    const card = document.createElement('div');
+                    card.className = 'activity-card';
+                    
+                    // L'image est beaucoup plus simple à gérer grâce à la requête GROQ
+                    card.innerHTML = `
+                        ${event.imageUrl ? `<img src="${event.imageUrl}" alt="${event.title}" style="width: 100%; max-height: 350px; object-fit: contain; border-radius: 8px; margin: 0 auto 15px auto; display: block;">` : ''}
+                        <h3 style="color: var(--primary-color);">${event.title || 'Sans titre'}</h3>
+                        <p style="color: var(--text-light); margin: 10px 0; font-weight:bold; text-transform: capitalize;">${dateFr !== 'Invalid Date' ? dateFr : 'Date à venir'}</p>
+                        <p class="text-muted" style="font-size: 0.9rem;">${event.description || ''}</p>
+                    `;
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Erreur complète :", error);
+                container.innerHTML = `<p style="color: red; grid-column: 1 / -1; text-align: center;"><b>Erreur de connexion :</b> ${error.message}</p>`;
+            }
+        }
+
+        // On lance la fonction
+        fetchEvents();
+    </script>
